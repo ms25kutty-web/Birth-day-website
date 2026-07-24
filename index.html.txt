@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --accent-pink: #ff2d55;
+            --accent-purple: #af52de;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        h1, h2, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Smooth Scroll Behavior */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Glassmorphism */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+        }
+
+        /* Animated Background Gradient */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 45, 85, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(175, 82, 222, 0.1) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Progress Bar */
+        #progress {
+            position: fixed;
+            top: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+            z-index: 100;
+            width: 0%;
+        }
+
+        /* Interactive Photo Frames */
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .photo-frame:hover {
+            transform: scale(1.02) translateY(-10px);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .float { animation: float 6s ease-in-out infinite; }
+
+        /* Hidden Sections for Journey */
+        .step-content {
+            opacity: 0;
+            transform: translateY(50px);
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 20px; height: 20px;
+            background: white;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transition: transform 0.1s;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="progress"></div>
+    <div class="bg-glow"></div>
+
+    <!-- 1. INTRO SCREEN -->
+    <section id="step-1" class="h-screen flex flex-col items-center justify-center text-center p-6">
+        <div class="max-w-3xl">
+            <span class="text-pink-500 uppercase tracking-widest text-sm mb-4 block animate-pulse">Wait, before we begin...</span>
+            <h1 class="text-6xl md:text-8xl font-bold mb-8">It's a very special day.</h1>
+            <p class="text-gray-400 text-xl mb-10 leading-relaxed italic">"In the calendar of my life, today is the only date that truly matters."</p>
+            <button onclick="nextStep(2)" class="px-10 py-4 bg-white text-black rounded-full font-bold hover:scale-105 transition-all duration-300">
+                Unlock My Surprise
+            </button>
+        </div>
+    </section>
+
+    <!-- 2. THE LOVE STORY / QUOTES -->
+    <section id="step-2" class="step-content min-h-screen py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold mb-20 text-center">Since you walked into my life...</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="glass-card p-10 mt-10">
+                    <p class="text-2xl font-serif leading-relaxed italic">"If I had a flower for every time I thought of you... I could walk through my garden forever."</p>
+                    <div class="mt-6 text-pink-500 font-bold">— Tennyson</div>
+                </div>
+                <div class="glass-card p-10">
+                    <p class="text-2xl font-serif leading-relaxed italic">"You are the piece of me I didn't know was missing. My home, my heart, my everything."</p>
+                    <div class="mt-6 text-purple-500 font-bold">— Me</div>
+                </div>
+            </div>
+
+            <div class="text-center mt-20">
+                <button onclick="nextStep(3)" class="px-10 py-4 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all">
+                    Look at our memories →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PHOTO GALLERY -->
+    <section id="step-3" class="step-content min-h-screen py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12">Capture the Moments...</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- PHOTO 1 -->
+                <div class="photo-frame aspect-[3/4] glass-card">
+                    <img src="https://images.unsplash.com/photo-1516589174184-c68526514b4c?auto=format&fit=crop&q=80" alt="Memory" class="w-full h-full object-cover rounded-[24px] opacity-80 hover:opacity-100 transition-opacity">
+                    <div class="absolute bottom-4 left-4 text-sm font-bold">The Day We Met</div>
+                </div>
+                <!-- PHOTO 2 -->
+                <div class="photo-frame aspect-[3/4] glass-card md:translate-y-12">
+                    <img src="https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?auto=format&fit=crop&q=80" alt="Memory" class="w-full h-full object-cover rounded-[24px] opacity-80 hover:opacity-100 transition-opacity">
+                    <div class="absolute bottom-4 left-4 text-sm font-bold">Our Favorite Place</div>
+                </div>
+                <!-- PHOTO 3 -->
+                <div class="photo-frame aspect-[3/4] glass-card">
+                    <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&q=80" alt="Memory" class="w-full h-full object-cover rounded-[24px] opacity-80 hover:opacity-100 transition-opacity">
+                    <div class="absolute bottom-4 left-4 text-sm font-bold">Just You & Me</div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-32">
+                <button onclick="nextStep(4)" class="px-10 py-4 bg-pink-600 rounded-full font-bold">
+                    Quick Question!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE QUESTIONS -->
+    <section id="step-4" class="step-content min-h-screen flex items-center justify-center px-6">
+        <div id="quiz-container" class="glass-card p-12 max-w-2xl w-full text-center">
+            <div id="q1">
+                <h3 class="text-3xl font-bold mb-8">Do you know how much I love you?</h3>
+                <div class="flex justify-center gap-4">
+                    <button onclick="quizAnswer('Correct!', 'q1', 'q2')" class="px-8 py-3 bg-white text-black rounded-xl font-bold">A Whole Lot</button>
+                    <button id="run-away-btn" onmouseover="moveButton()" class="px-8 py-3 border border-white/20 rounded-xl">Not Enough</button>
+                </div>
+            </div>
+            <div id="q2" class="hidden">
+                <h3 class="text-3xl font-bold mb-8">Ready for your final gift?</h3>
+                <button onclick="nextStep(5)" class="px-10 py-4 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full font-bold animate-bounce">
+                    YES, TAKE ME THERE!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FINAL REVEAL -->
+    <section id="step-5" class="step-content min-h-screen flex flex-col items-center justify-center p-6 text-center">
+        <div class="float">
+            <h1 class="text-7xl md:text-9xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-white to-purple-500">
+                Happy Birthday!
+            </h1>
+        </div>
+        <div class="max-w-2xl glass-card p-10 mt-10">
+            <h2 class="text-3xl font-serif italic mb-6">To the woman who owns my heart,</h2>
+            <p class="text-gray-300 leading-relaxed text-lg mb-8">
+                Every second with you feels like a beautiful dream I never want to wake up from. 
+                May 2025 be the year all your wildest dreams come true, and I promise to be 
+                right there by your side, cheering you on.
+            </p>
+            <p class="text-2xl font-bold text-pink-500">I Love You Forever.</p>
+        </div>
+        
+        <!-- Interactive Cake/Wish -->
+        <div class="mt-12">
+            <div id="candle" class="w-2 h-12 bg-orange-400 mx-auto rounded-full cursor-pointer transition-all hover:scale-110" onclick="blowCandle()">
+                <div class="w-4 h-6 bg-yellow-200 blur-sm -mt-4 animate-pulse rounded-full"></div>
+            </div>
+            <p id="wish-text" class="mt-4 text-sm text-gray-500 uppercase tracking-widest">Click the candle to make a wish</p>
+        </div>
+    </section>
+
+    <!-- JS Logic -->
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Step Navigation
+        function nextStep(stepNumber) {
+            const current = document.querySelector('.step-content.active') || document.getElementById('step-1');
+            const next = document.getElementById(`step-${stepNumber}`);
+
+            gsap.to(current, {
+                opacity: 0,
+                y: -50,
+                duration: 0.8,
+                onComplete: () => {
+                    current.classList.remove('active');
+                    current.style.display = 'none';
+                    
+                    next.style.display = 'flex';
+                    if(stepNumber === 2 || stepNumber === 3) next.style.display = 'block';
+                    
+                    gsap.to(next, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power4.out"
+                    });
+                    next.classList.add('active');
+                    
+                    // Update Progress bar
+                    gsap.to("#progress", { width: `${(stepNumber / 5) * 100}%` });
+                    window.scrollTo(0,0);
+                }
+            });
+        }
+
+        // Quiz Logic
+        function quizAnswer(msg, currentQ, nextQ) {
+            gsap.to(`#${currentQ}`, {
+                opacity: 0,
+                x: -100,
+                onComplete: () => {
+                    document.getElementById(currentQ).classList.add('hidden');
+                    document.getElementById(nextQ).classList.remove('hidden');
+                    gsap.fromTo(`#${nextQ}`, {opacity: 0, x: 100}, {opacity: 1, x: 0});
+                }
+            });
+        }
+
+        // Playful "No" button
+        function moveButton() {
+            const btn = document.getElementById('run-away-btn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            gsap.to(btn, { x: x - window.innerWidth/2, y: y - window.innerHeight/2, duration: 0.3 });
+        }
+
+        // Candle Blow Logic
+        function blowCandle() {
+            const candle = document.getElementById('candle');
+            const wishText = document.getElementById('wish-text');
+            
+            gsap.to(candle.children[0], { opacity: 0, duration: 0.5 });
+            wishText.innerHTML = "WISH MADE! ✨ Check your phone for my real gift.";
+            
+            // Celebration Confetti-like effect
+            for(let i=0; i<50; i++) {
+                createParticle();
+            }
+        }
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.className = 'fixed pointer-events-none';
+            p.style.width = '10px';
+            p.style.height = '10px';
+            p.style.backgroundColor = ['#ff2d55', '#af52de', '#fff'][Math.floor(Math.random()*3)];
+            p.style.borderRadius = '50%';
+            p.style.left = '50%';
+            p.style.top = '70%';
+            document.body.appendChild(p);
+
+            gsap.to(p, {
+                x: (Math.random() - 0.5) * 1000,
+                y: (Math.random() - 0.5) * 1000,
+                opacity: 0,
+                duration: 2 + Math.random() * 2,
+                onComplete: () => p.remove()
+            });
+        }
+
+        // Initial setup
+        window.onload = () => {
+            gsap.from("#step-1", { opacity: 0, duration: 2 });
+        };
+    </script>
+</body>
+</html>
